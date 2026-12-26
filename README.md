@@ -17,7 +17,8 @@ independent and not made by NVIDIA.
 - **Test your own app's instructions.** Paste your system prompt, or point the lab at any server that speaks the OpenAI format.
 - **Read the evidence.** Every verdict comes with the exact attack and answer.
 - **Compare before and after.** See what a defence fixed, what it did not, and what it broke.
-- **Learn.** There is a [study guide](docs/STUDY_GUIDE.md) with ten short lessons.
+- **Learn.** There is a [study guide](docs/STUDY_GUIDE.md) with ten short lessons, and a [course](docs/COURSE.md) of 54 short
+  lectures with key points, full text and a glossary.
 
 ## Start
 
