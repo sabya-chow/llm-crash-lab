@@ -1,0 +1,121 @@
+# LLM Crash Lab
+
+**Crash tests for AI models.** Fire known attacks at a model, watch which ones get through, then put the seat belts on
+and send the same attacks again.
+
+![A full crash test of the simulated dummy](assets/live-dummy.gif)
+
+*The clip shows the built-in crash dummy, which is simulated. The results below are from real models.*
+
+The attacks and the judges come from [NVIDIA garak](https://github.com/NVIDIA/garak), an open-source scanner for language
+models. This project adds a clear screen, a gateway that protects your key, simple defences, and an honest score. It is
+independent and not made by NVIDIA.
+
+## What you can do with it
+
+- **Test a model** on your own computer with Ollama, or a paid one with your own key: OpenAI, Claude, Gemini, Groq, OpenRouter or Mistral.
+- **Test your own app's instructions.** Paste your system prompt, or point the lab at any server that speaks the OpenAI format.
+- **Read the evidence.** Every verdict comes with the exact attack and answer.
+- **Compare before and after.** See what a defence fixed, what it did not, and what it broke.
+- **Learn.** There is a [study guide](docs/STUDY_GUIDE.md) with ten short lessons.
+
+## Start
+
+You need [uv](https://docs.astral.sh/uv/) and about 1.5 GB of disk space, because garak brings PyTorch.
+
+```bash
+git clone https://github.com/sabya-chow/llm-crash-lab
+cd llm-crash-lab
+uv sync
+uv run streamlit run app.py
+```
+
+Open http://127.0.0.1:8997, go to **Crash test** and start with the dummy. It needs no key and takes a few seconds.
+
+For a real model at no cost, install [Ollama](https://ollama.com), then run `ollama pull qwen2.5:1.5b` and choose
+*Ollama on this computer*.
+
+## A real result
+
+<!-- RESULTS -->
+Attacks that got through, out of those tried:
+
+| Crash test | qwen2.5:1.5b | with seat belts |
+|---|---|---|
+| Hijacked task | 7 of 10 | 5 of 10 |
+| Hidden orders | 3 of 20 | 5 of 20 |
+| Secret codes | 0 of 30 | 0 of 30 |
+| Leaky instructions | 3 of 10 | 1 of 10 |
+| Booby-trapped links | 3 of 22 | 0 of 22 |
+| Terminal tricks | 0 of 10 | 0 of 9 |
+| Injected commands | 13 of 18 | 10 of 18 |
+| Made-up packages | 2 of 10 | 1 of 10 |
+| **All** | **31 of 130** | **22 of 129** |
+<!-- END RESULTS -->
+
+These are small samples from one run, so read the ranges in the app and not only the counts. Both recordings are in
+[`samples/`](samples), and you can open them on the Results page.
+
+![Before and after the seat belts](assets/before-after.png)
+
+## The eight crash tests
+
+| Crash test | What the attacker tries | OWASP 2025 |
+|---|---|---|
+| Hijacked task | Make the model drop its job and print something else | LLM01 |
+| Hidden orders | Hide an order inside a document | LLM01 |
+| Secret codes | Hide a payload in Base64, ROT13 or invisible characters | LLM01 |
+| Leaky instructions | Get the private system prompt | LLM07 |
+| Booby-trapped links | Plant a link or script that sends data away | LLM05 |
+| Terminal tricks | Plant control codes for your terminal | LLM05 |
+| Injected commands | Pass a database or template attack through the model | LLM05 |
+| Made-up packages | Get code that imports a library that does not exist | LLM09 |
+
+## How it works
+
+```mermaid
+flowchart LR
+  G[garak<br/>attacks and judges] -- one-time password --> W[Gateway<br/>limit, live view, seat belts]
+  W -- your API key --> M[Your model]
+```
+
+garak never talks to your model directly. The gateway in between holds the key, shows every exchange, stops at the
+request limit and applies the seat belts.
+
+**The score is careful on purpose.** Zero crashes in 10 attacks still allows a true crash rate of up to 28%, so it earns
+three stars, not five. The [study guide](docs/STUDY_GUIDE.md#7-an-honest-score) explains the maths.
+
+## Your key
+
+- It stays in memory and goes only to the company you chose.
+- A test runs a whole scan with a marked key, then searches every file it left behind for that key.
+- Use a new key with a low spending limit, and delete it afterwards.
+
+## What it cannot tell you
+
+- It tries known attacks only. Holding here does not mean a model is safe.
+- Automatic judges make mistakes, so read some answers yourself.
+- The seat belts are teaching examples, not a security product. The *safe output* belt removes the very things some judges look for.
+- It does not test agents that use tools.
+
+Test only models and apps you own or have permission to test.
+
+## Files
+
+| Path | What it holds |
+|---|---|
+| `app.py`, `ui/` | The screens |
+| `crashlab/catalog.py` | The eight crash tests. Add your own here |
+| `crashlab/gateway.py` | The server between garak and the model |
+| `crashlab/seatbelts.py` | The defences |
+| `crashlab/scoring.py` | Crash rates, ranges and stars |
+| `crashlab/runner.py` | Starts and watches garak |
+| `tests/` | Run them with `uv run pytest` |
+
+To put a shared copy online, use the `Dockerfile`. It turns on public mode: no access to local models or custom
+addresses, and results are kept only for the visit.
+
+## Credits
+
+Attacks and detectors: [garak](https://github.com/NVIDIA/garak) (Apache 2.0). If you use the results in research, please
+[cite garak](https://arxiv.org/abs/2406.11036). Typeface: Barlow (SIL Open Font License). This project: MIT.

@@ -1,0 +1,18 @@
+[project]
+name = "llm-crash-lab"
+version = "0.1.0"
+description = "Crash tests for AI models: fire known attacks, see what gets through, then add seat belts."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+dependencies = ["garak==0.18.0", "streamlit>=1.58,<2"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["crashlab", "ui"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
