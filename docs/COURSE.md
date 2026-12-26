@@ -5,7 +5,7 @@ Attack a model, read the evidence, protect it, and say honestly how sure you are
 8 parts, 54 short lectures, 32 minutes. Every lecture is written out below, so you can also read the course.
 
 <!-- VIDEO LINKS -->
-[Course page](https://sabya-chow.github.io/llm-crash-lab/)
+[Course page](https://sabya-chow.github.io/llm-crash-lab/) · [Playlist on YouTube](https://www.youtube.com/playlist?list=PLEW1cdNP4djY)
 
 | Part | Lectures | Length |
 |---|---|---|

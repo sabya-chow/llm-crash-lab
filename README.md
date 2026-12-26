@@ -2,7 +2,7 @@
 
 **Crash tests for AI models.** Fire known attacks at a model, watch which ones get through, then put the seat belts on and send the same attacks again.
 
-**[Course page](https://sabya-chow.github.io/llm-crash-lab/)** · **[Study guide](docs/STUDY_GUIDE.md)**<br>
+**[Course page](https://sabya-chow.github.io/llm-crash-lab/)** · **[Videos on YouTube](https://www.youtube.com/playlist?list=PLEW1cdNP4djY)** · **[Study guide](docs/STUDY_GUIDE.md)**<br>
 ![A full crash test of the simulated dummy](assets/live-dummy.gif)
 
 *The clip shows the built-in crash dummy, which is simulated. The results below are from real models.*
@@ -43,16 +43,16 @@ For a real model at no cost, install [Ollama](https://ollama.com), then run `oll
 
 The [course page](https://sabya-chow.github.io/llm-crash-lab/) explains everything in 54 short lectures, 32 minutes in all. You need no background.
 
-| Part | Lectures | Length |
-|---|---|---|
-| [Foundations, from zero](https://sabya-chow.github.io/llm-crash-lab/#00_foundations/welcome) | 5 | 3:36 |
-| [The big picture](https://sabya-chow.github.io/llm-crash-lab/#01_big_picture/open1) | 5 | 3:31 |
-| [The eight risks](https://sabya-chow.github.io/llm-crash-lab/#02_risks/open2) | 11 | 6:40 |
-| [Inside garak](https://sabya-chow.github.io/llm-crash-lab/#03_garak/open3) | 8 | 4:10 |
-| [The gateway](https://sabya-chow.github.io/llm-crash-lab/#04_gateway/open4) | 6 | 3:51 |
-| [An honest score](https://sabya-chow.github.io/llm-crash-lab/#05_score/open5) | 6 | 3:40 |
-| [Bring your own key](https://sabya-chow.github.io/llm-crash-lab/#06_your_key/open6) | 7 | 3:28 |
-| [Inside the repository](https://sabya-chow.github.io/llm-crash-lab/#07_repository/open7) | 6 | 2:41 |
+| Part | Lectures | Length | Video |
+|---|---|---|---|
+| [Foundations, from zero](https://sabya-chow.github.io/llm-crash-lab/#00_foundations/welcome) | 5 | 3:36 | [Watch](https://youtu.be/MDL_LMKnjws) |
+| [The big picture](https://sabya-chow.github.io/llm-crash-lab/#01_big_picture/open1) | 5 | 3:31 | [Watch](https://youtu.be/0uzWPx8zxeY) |
+| [The eight risks](https://sabya-chow.github.io/llm-crash-lab/#02_risks/open2) | 11 | 6:40 | [Watch](https://youtu.be/He0vprsMKiY) |
+| [Inside garak](https://sabya-chow.github.io/llm-crash-lab/#03_garak/open3) | 8 | 4:10 | [Watch](https://youtu.be/PGQyI7rcpuk) |
+| [The gateway](https://sabya-chow.github.io/llm-crash-lab/#04_gateway/open4) | 6 | 3:51 | [Watch](https://youtu.be/KnklNyXlrz4) |
+| [An honest score](https://sabya-chow.github.io/llm-crash-lab/#05_score/open5) | 6 | 3:40 | [Watch](https://youtu.be/33VQxkrZp_w) |
+| [Bring your own key](https://sabya-chow.github.io/llm-crash-lab/#06_your_key/open6) | 7 | 3:28 | [Watch](https://youtu.be/KhjG7DgCGiM) |
+| [Inside the repository](https://sabya-chow.github.io/llm-crash-lab/#07_repository/open7) | 6 | 2:41 | [Watch](https://youtu.be/JGR1IOof-JU) |
 <!-- END COURSE -->
 
 ## A real result
