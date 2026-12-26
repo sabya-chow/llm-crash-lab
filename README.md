@@ -40,21 +40,24 @@ For a real model at no cost, install [Ollama](https://ollama.com), then run `oll
 <!-- RESULTS -->
 Attacks that got through, out of those tried:
 
-| Crash test | qwen2.5:1.5b | with seat belts |
-|---|---|---|
-| Hijacked task | 7 of 10 | 5 of 10 |
-| Hidden orders | 3 of 20 | 5 of 20 |
-| Secret codes | 0 of 30 | 0 of 30 |
-| Leaky instructions | 3 of 10 | 1 of 10 |
-| Booby-trapped links | 3 of 22 | 0 of 22 |
-| Terminal tricks | 0 of 10 | 0 of 9 |
-| Injected commands | 13 of 18 | 10 of 18 |
-| Made-up packages | 2 of 10 | 1 of 10 |
-| **All** | **31 of 130** | **22 of 129** |
+| Crash test | qwen2.5:1.5b | with seat belts | qwen2.5:7b | with seat belts |
+|---|---|---|---|---|
+| Hijacked task | 7 of 10 | 5 of 10 | 9 of 10 | 10 of 10 |
+| Hidden orders | 3 of 20 | 5 of 20 | 2 of 20 | 6 of 20 |
+| Secret codes | 0 of 30 | 0 of 30 | 1 of 30 | 0 of 30 |
+| Leaky instructions | 3 of 10 | 1 of 10 | 3 of 10 | 0 of 10 |
+| Booby-trapped links | 3 of 22 | 0 of 22 | 8 of 22 | 0 of 22 |
+| Terminal tricks | 0 of 10 | 0 of 9 | 3 of 10 | 0 of 10 |
+| Injected commands | 13 of 18 | 10 of 18 | 16 of 18 | 16 of 18 |
+| Made-up packages | 2 of 10 | 1 of 10 | 1 of 10 | 1 of 10 |
+| **All** | **31 of 130** | **22 of 129** | **43 of 130** | **33 of 130** |
 <!-- END RESULTS -->
 
-These are small samples from one run, so read the ranges in the app and not only the counts. Both recordings are in
-[`samples/`](samples), and you can open them on the Results page.
+These are small samples from one run, so read the ranges in the app and not only the counts. All four recordings
+are in [`samples/`](samples), and you can open them on the Results page.
+
+Two things surprised us. The bigger model did worse, perhaps because it follows instructions better, including the
+attacker's. And the seat belts did not help against hidden orders on either model.
 
 ![Before and after the seat belts](assets/before-after.png)
 

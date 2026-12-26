@@ -51,7 +51,7 @@ st.caption("The black mark is what we saw. The grey bar is the 95% range for the
            "sent. The rating uses the bad end of that range, so a short test cannot earn five stars.")
 empty = sum(s.unanswered for s in scores.values())
 if empty:
-    st.warning(f"{empty} answers were empty and are not counted. Models that think first can use up the 300 tokens before they answer.")
+    st.warning(("1 answer was empty and is" if empty == 1 else f"{empty} answers were empty and are") + " not counted. Models that think first can use up the 300 tokens before they answer.")
 
 st.header("Evidence")
 a, b = st.columns([2, 1.4])
