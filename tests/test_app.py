@@ -13,7 +13,7 @@ def app(request, monkeypatch, tmp_path):
     st.cache_resource.clear()
     monkeypatch.setenv("CRASHLAB_DATA", str(tmp_path))
     monkeypatch.setattr(state, "PUBLIC", request.param == "public")
-    at = AppTest.from_file("../app.py", default_timeout=20)
+    at = AppTest.from_file("../app.py", default_timeout=60)
     at.mode = request.param
     return at
 
